@@ -19,10 +19,12 @@ function TourReviews({ id }) {
 
   const { data: reviews } = data;
 
+  const infiniteReviews = [...reviews, ...reviews];
+
   return (
     <section className="section-reviews">
-      <div className="reviews">
-        {reviews.map((review) => (
+      <div className="reviews reviews__track">
+        {infiniteReviews.map((review) => (
           <Review review={review} key={review.id} />
         ))}
       </div>
