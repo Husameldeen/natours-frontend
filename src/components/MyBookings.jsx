@@ -10,11 +10,20 @@ function MyBookings() {
   const { token } = useUser();
 
   async function getMyBooking(bearerToken) {
-    const { data } = await axios.get(`${BASE_URL}/booking/my-bookings`, {
-      headers: { Authorization: `Bearer ${bearerToken}` },
+    // const { data } = await axios.get(`${BASE_URL}/booking/my-bookings`, {
+    //   headers: { Authorization: `Bearer ${bearerToken}` },
+    //   withCredentials: true,
+    // });
+
+    // return data;
+
+    const res = await fetch(`${BASE_URL}/booking/my-bookings`, {
+      method: "GET",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
     });
 
-    return data;
+    return res.json();
   }
 
   const { isPending, isError, data } = useQuery({

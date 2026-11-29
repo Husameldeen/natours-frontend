@@ -10,12 +10,21 @@ export function useLogin() {
   const { login: loginContext } = useUser();
 
   async function loginUser({ email, password }) {
-    const { data } = await axios.post(`${BASE_URL}/users/login`, {
-      email,
-      password,
+    // const { data } = await axios.post(`${BASE_URL}/users/login`, {
+    //   email,
+    //   password,
+    // });
+
+    // return data;
+
+    const res = await fetch(`${BASE_URL}/users/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify({ email, password }),
     });
 
-    return data;
+    return res.json();
   }
 
   const {
@@ -26,7 +35,7 @@ export function useLogin() {
   } = useMutation({
     mutationFn: ({ email, password }) => loginUser({ email, password }),
     onSuccess: (data) => {
-      loginContext(data.data.user, data.token);
+      loginContext(data.data.user);
       toast.success("Logged In Successfully!");
       navigate("/");
     },

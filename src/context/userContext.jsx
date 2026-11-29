@@ -7,7 +7,7 @@ const UserContext = createContext();
 
 function UserProvider({ children }) {
   const [user, setUser] = useState({});
-  const [token, setToken] = useState(() => localStorage.getItem("token"));
+  // const [token, setToken] = useState(() => localStorage.getItem("token"));
 
   async function getLoggedinUser(bearerToken) {
     if (!bearerToken) return;
@@ -22,9 +22,9 @@ function UserProvider({ children }) {
   }
 
   const { isPending, error, data } = useQuery({
-    queryKey: ["user", token],
-    queryFn: () => getLoggedinUser(token),
-    enabled: !!token,
+    queryKey: ["user"],
+    queryFn: () => getLoggedinUser(),
+    // enabled: !!token,
   });
 
   useEffect(() => {
@@ -35,20 +35,20 @@ function UserProvider({ children }) {
   }, [data]);
 
   function login(user, token) {
-    localStorage.setItem("token", token);
-    setToken(token);
+    // localStorage.setItem("token", token);
+    // setToken(token);
     setUser(user);
   }
 
   function signup(user, token) {
-    localStorage.setItem("token", token);
-    setToken(token);
+    // localStorage.setItem("token", token);
+    // setToken(token);
     setUser(user);
   }
 
   function logout() {
-    localStorage.removeItem("token");
-    setToken(null);
+    // localStorage.removeItem("token");
+    // setToken(null);
     setUser({});
   }
 
@@ -56,7 +56,7 @@ function UserProvider({ children }) {
     <UserContext.Provider
       value={{
         user,
-        token,
+        // token,
         setUser,
         login,
         signup,
