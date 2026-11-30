@@ -1,8 +1,8 @@
 import { useNavigate } from "react-router-dom";
-import { useUser } from "../context/userContext";
 import ChangeAccountData from "./ChangeAccountData";
 import ChangeAccountPassword from "./ChangeAccountPassword";
 import Loading from "./Loading";
+import { useUser } from "../context/userContext";
 
 function AccountSettings() {
   const { user, isPending } = useUser();
@@ -10,7 +10,7 @@ function AccountSettings() {
 
   if (isPending) return <Loading />;
 
-  if (!user.id) navigate("/login", { replace: true });
+  if (!user._id) navigate("/login", { replace: true });
 
   return (
     <div className="user-view__content">

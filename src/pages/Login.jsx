@@ -3,10 +3,10 @@ import { ScaleLoader } from "react-spinners";
 import { useLogin } from "../hooks/useLogin";
 
 function Login() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState("ahmed@gmail.com");
+  const [password, setPassword] = useState("ahmed");
 
-  const { login, isPending } = useLogin();
+  const { login, isPending } = useLogin({ email, password });
 
   function handleSubmit(e) {
     e.preventDefault();
@@ -55,7 +55,6 @@ function Login() {
               className="btn btn--green"
               type="submit"
               onClick={(e) => handleSubmit(e)}
-              required
             >
               {isPending ? <ScaleLoader color="#eee" height={15} /> : "Log in"}
             </button>

@@ -1,6 +1,6 @@
-import axios from "axios";
+// import axios from "axios";
 import { useState } from "react";
-import { BASE_URL } from "../service/services";
+import { updateUser } from "../service/services";
 import { useMutation } from "@tanstack/react-query";
 import { ScaleLoader } from "react-spinners";
 import toast from "react-hot-toast";
@@ -10,34 +10,13 @@ function ChangeAccountData({ user }) {
   const [email, setEmail] = useState(user.email);
   const [newPhoto, setNewPhoto] = useState(null);
 
-  async function updateUser(formData) {
-    const token = localStorage.getItem("token");
-
-    const { data } = await axios.patch(
-      `${BASE_URL}/users/update-me`,
-
-      formData,
-
-      {
-        headers: {
-          "Content-Type": "multipart/form-data",
-          Authorization: `Bearer ${token}`,
-        },
-      },
-    );
-
-    return data;
-  }
-
   const { isPending, mutate } = useMutation({
-    mutationFn: updateUser,
+    mutationFn: (formData) => updateUser({ formData }),
     mutationKey: ["me"],
     onSuccess: () => {
       toast.success(`Your informations updated successfully`);
     },
-    onError: (err) => {
-      console.log(err);
-
+    onError: () => {
       toast.error(`There was error updating your informations`);
     },
   });

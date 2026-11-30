@@ -1,30 +1,15 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import { BASE_URL } from "../service/services";
-import axios from "axios";
+import { getLoggedinUser } from "../service/services";
 import { useQuery } from "@tanstack/react-query";
 
 const UserContext = createContext();
 
 function UserProvider({ children }) {
   const [user, setUser] = useState({});
-  // const [token, setToken] = useState(() => localStorage.getItem("token"));
-
-  async function getLoggedinUser(bearerToken) {
-    if (!bearerToken) return;
-
-    const { data } = await axios.get(`${BASE_URL}/users/is-loggedin`, {
-      headers: {
-        Authorization: `Bearer ${bearerToken}`,
-      },
-    });
-
-    return data.data.user;
-  }
 
   const { isPending, error, data } = useQuery({
     queryKey: ["user"],
-    queryFn: () => getLoggedinUser(),
-    // enabled: !!token,
+    queryFn: getLoggedinUser,
   });
 
   useEffect(() => {
@@ -34,21 +19,15 @@ function UserProvider({ children }) {
     }
   }, [data]);
 
-  function login(user, token) {
-    // localStorage.setItem("token", token);
-    // setToken(token);
+  function login(user) {
     setUser(user);
   }
 
-  function signup(user, token) {
-    // localStorage.setItem("token", token);
-    // setToken(token);
+  function signup(user) {
     setUser(user);
   }
 
   function logout() {
-    // localStorage.removeItem("token");
-    // setToken(null);
     setUser({});
   }
 
@@ -56,7 +35,6 @@ function UserProvider({ children }) {
     <UserContext.Provider
       value={{
         user,
-        // token,
         setUser,
         login,
         signup,

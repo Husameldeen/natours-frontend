@@ -1,9 +1,8 @@
 import { useMutation } from "@tanstack/react-query";
-import axios from "axios";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ScaleLoader } from "react-spinners";
-import { BASE_URL } from "../service/services";
+import { signup } from "../service/services";
 import { useUser } from "../context/userContext";
 
 function Signup() {
@@ -13,22 +12,10 @@ function Signup() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [passwordConfirm, setPasswordConfirm] = useState("");
-
   const navigate = useNavigate();
 
-  async function signupUser() {
-    const { data } = await axios.post(`${BASE_URL}/users/signup`, {
-      name,
-      email,
-      password,
-      passwordConfirm,
-    });
-
-    return data;
-  }
-
   const { mutate, isPending } = useMutation({
-    mutationFn: signupUser,
+    mutationFn: () => signup({ name, email, password, passwordConfirm }),
     mutationKey: ["user"],
     onSuccess: (data) => {
       signupContext(data.data.user, data.token);
@@ -56,6 +43,7 @@ function Signup() {
             </label>
             <input
               id="name"
+              placeholder="Enter Your Name"
               type="text"
               className="form__input"
               value={name}
