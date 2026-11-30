@@ -1,44 +1,22 @@
-import axios from "axios";
 import { useState } from "react";
-import { BASE_URL } from "../service/services";
+import { updatePassword } from "../service/services";
 import { useMutation } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import { ScaleLoader } from "react-spinners";
 
 function ChangeAccountPassword() {
-  const [password, setPassword] = useState("");
-  const [newPassword, setNewPassword] = useState("");
-  const [passwordConfirm, setPasswordConfirm] = useState("");
-
-  async function updatePassword() {
-    const token = localStorage.getItem("token");
-
-    const { data } = await axios.patch(
-      `${BASE_URL}/users/update-password`,
-      {
-        password,
-        newPassword,
-        passwordConfirm,
-      },
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      },
-    );
-
-    return data;
-  }
+  const [password, setPassword] = useState("ahmed");
+  const [newPassword, setNewPassword] = useState("ahmedahmed");
+  const [passwordConfirm, setPasswordConfirm] = useState("ahmedahmed");
 
   const { isPending, mutate } = useMutation({
-    mutationFn: updatePassword,
+    mutationFn: () =>
+      updatePassword({ password, newPassword, passwordConfirm }),
     mutationKey: ["me"],
     onSuccess: () => {
       toast.success(`Your password updated successfully`);
     },
-    onError: (err) => {
-      console.log(err);
-
+    onError: () => {
       toast.error(`There was error updating your password`);
     },
   });

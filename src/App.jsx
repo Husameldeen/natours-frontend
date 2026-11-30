@@ -21,58 +21,28 @@ function App() {
       <UserProvider>
         <BrowserRouter>
           <Routes>
-            <Route
-              path="/"
-              element={
-                <Layout>
-                  <HomePage />
-                </Layout>
-              }
-            />
-            <Route
-              path="/login"
-              element={
-                <Layout>
-                  <Login />
-                </Layout>
-              }
-            />
-            <Route
-              path="/signup"
-              element={
-                <Layout>
-                  <Signup />
-                </Layout>
-              }
-            />
-            <Route
-              path="/account"
-              element={
-                <Layout>
+            <Route element={<Layout />}>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/signup" element={<Signup />} />
+              <Route
+                path="/account"
+                element={
                   <Account>
                     <AccountSettings />
                   </Account>
-                </Layout>
-              }
-            />
-            <Route
-              path="/my-bookings"
-              element={
-                <Layout>
+                }
+              />
+              <Route
+                path="/my-bookings"
+                element={
                   <Account>
                     <MyBookings />
                   </Account>
-                </Layout>
-              }
-            />
-            <Route
-              path="/:slug"
-              element={
-                <Layout>
-                  <TourPage />
-                </Layout>
-              }
-            />
+                }
+              />
+              <Route path="/:slug" element={<TourPage />} />
+            </Route>
           </Routes>
         </BrowserRouter>
         <Toaster

@@ -1,25 +1,13 @@
-import axios from "axios";
-import { useUser } from "../context/userContext";
-import { BASE_URL } from "../service/services";
+import { getMyBooking } from "../service/services";
 import { useQuery } from "@tanstack/react-query";
 import Loading from "./Loading";
 import Card from "./Card";
 import Main from "./Main";
 
 function MyBookings() {
-  const { token } = useUser();
-
-  async function getMyBooking(bearerToken) {
-    const { data } = await axios.get(`${BASE_URL}/booking/my-bookings`, {
-      headers: { Authorization: `Bearer ${bearerToken}` },
-    });
-
-    return data;
-  }
-
   const { isPending, isError, data } = useQuery({
-    queryKey: ["my-bookings", token],
-    queryFn: () => getMyBooking(token),
+    queryKey: ["my-bookings"],
+    queryFn: getMyBooking,
   });
 
   if (isPending) return <Loading />;

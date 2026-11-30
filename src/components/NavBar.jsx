@@ -1,30 +1,23 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useUser } from "../context/userContext";
-import axios from "axios";
-import { BASE_URL } from "../service/services";
-import { useMutation } from "@tanstack/react-query";
+// import axios from "axios";
+import { logout } from "../service/services";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import { ScaleLoader } from "react-spinners";
 import { LuLogOut } from "react-icons/lu";
 
 function NavBar() {
-  const { user, logout: logoutContext } = useUser();
-
-  const navigate = useNavigate();
-
-  async function logout() {
-    const { data } = await axios.get(`${BASE_URL}/users/logout`);
-
-    return data;
-  }
+  const { user } = useUser();
+  const queryClient = useQueryClient();
 
   const { isPending, mutate: handleLogout } = useMutation({
-    mutationKey: ["me", "user"],
+    mutationKey: ["user"],
     mutationFn: logout,
     onSuccess: () => {
+      queryClient.clear();
       toast.success("Logout successfully");
-      logoutContext();
-      navigate("/", { replace: true });
+      window.location.replace("/");
     },
     onError: () => {
       toast.error("Error logging out");

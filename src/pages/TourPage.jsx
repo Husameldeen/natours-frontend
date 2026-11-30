@@ -5,20 +5,13 @@ import TourPictures from "../components/TourPictures";
 import TourMap from "../components/TourMap";
 import TourReviews from "../components/TourReviews";
 import TourCta from "../components/TourCta";
-import axios from "axios";
 import { useQuery } from "@tanstack/react-query";
-import { BASE_URL } from "../service/services";
+import { getTourBySlug } from "../service/services";
 import Loading from "../components/Loading";
 import Error from "../components/Error";
 
 function TourPage() {
   const { slug } = useParams();
-
-  async function getTourBySlug(slugValue) {
-    const { data } = await axios.get(`${BASE_URL}/tours?slug=${slugValue}`);
-
-    return data;
-  }
 
   const { isPending, isError, data } = useQuery({
     queryKey: ["tour", slug],
